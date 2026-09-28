@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harsh Rajput — Portfolio</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>emailjs.init('vAMu1PZEJIKne1Xgt');</script>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#000;--fg:#fff;--muted:#cccccc;--accent:#e0e0e0;--glass:rgba(15,15,15,0.85);--border:rgba(255,255,255,0.12);
+--glow:rgba(200,200,200,0.15);--silver:#e8e8e8;--dim:#333;
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:'Space Grotesk',sans-serif;cursor:none;overflow-x:hidden}
+#cursor{position:fixed;width:36px;height:36px;background:url('car-cursor.png') no-repeat center;background-size:contain;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s}
+#cursor-ring{position:fixed;width:50px;height:50px;border:1px solid rgba(255,255,255,.3);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .15s ease}
+
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:9000;background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px}
+#loader-text{font-size:clamp(2rem,8vw,6rem);font-weight:700;letter-spacing:-0.02em;background:linear-gradient(135deg,#fff 0%,#888 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+#loader-bar{width:200px;height:1px;background:var(--dim);position:relative;overflow:hidden}
+#loader-fill{position:absolute;left:0;top:0;height:100%;background:linear-gradient(90deg,#fff,#888);width:0;transition:width .05s}
+#loader-sub{font-size:11px;letter-spacing:.3em;color:var(--muted);text-transform:uppercase}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:800;padding:20px 40px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(20px);background:rgba(0,0,0,.4);border-bottom:1px solid var(--border);transition:all .3s}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo img{width:36px;height:36px;object-fit:contain;filter:drop-shadow(0 0 6px rgba(255,255,255,0.15));transition:transform .3s}
+.nav-logo img:hover{transform:scale(1.1) rotate(-5deg)}
+.nav-logo span{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.nav-links{display:flex;gap:32px}
+.nav-links a{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:#fff;transition:width .3s}
+.nav-links a:hover{color:#fff}
+.nav-links a:hover::after{width:100%}
+.progress-bar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,#fff,#555);z-index:900;transition:width .1s}
+
+/* SECTIONS */
+section{min-height:100vh;position:relative;padding:120px 40px 80px}
+.container{max-width:1200px;margin:0 auto}
+
+/* HERO */
+#hero{height:100vh;padding:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hero-content{position:relative;z-index:10;text-align:center;padding:20px;will-change:transform}
+.hero-eyebrow{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--muted);margin-bottom:24px;opacity:0;animation:fadeUp .8s .5s forwards}
+.hero-name{font-size:clamp(3rem,12vw,9rem);font-weight:700;letter-spacing:-0.03em;line-height:.9;background:linear-gradient(180deg,#fff 0%,#666 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;opacity:0;animation:fadeUp .8s .7s forwards}
+.hero-sub{font-size:clamp(.9rem,2.5vw,1.2rem);color:var(--muted);margin-top:24px;font-weight:300;letter-spacing:.05em;opacity:0;animation:fadeUp .8s .9s forwards}
+.hero-cta{display:flex;gap:16px;justify-content:center;margin-top:48px;opacity:0;animation:fadeUp .8s 1.1s forwards}
+.btn{padding:12px 32px;font-size:12px;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;border:1px solid;border-radius:2px;transition:all .3s;font-family:'Space Grotesk',sans-serif;cursor:pointer;display:inline-block}
+.btn-primary{background:#fff;color:#000;border-color:#fff}
+.btn-primary:hover{background:transparent;color:#fff}
+.btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.05)}
+.scroll-indicator{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;animation:fadeUp .8s 1.4s forwards,bob 2s 2.5s infinite;opacity:0}
+.scroll-indicator span{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.scroll-line{width:1px;height:40px;background:linear-gradient(180deg,transparent,#fff);animation:scrollLine 1.5s 2.5s infinite}
+
+/* ABOUT */
+#about{background:transparent}
+.section-label{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.section-title{font-size:clamp(2.5rem,6vw,5rem);font-weight:700;letter-spacing:-0.02em;line-height:1;margin-bottom:48px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.about-text p{font-size:1.1rem;line-height:1.8;color:#aaa;margin-bottom:20px}
+.about-text p strong{color:#fff}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+.stat-card{padding:24px;border:1px solid var(--border);border-radius:4px;background:var(--glass)}
+.stat-num{font-size:2.5rem;font-weight:700;background:linear-gradient(135deg,#fff,#c0c0c0);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-label{font-size:12px;color:var(--muted);margin-top:4px;letter-spacing:.1em}
+.timeline{position:relative;padding-left:24px}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(180deg,#fff,transparent)}
+.tl-item{position:relative;margin-bottom:32px;padding-left:20px}
+.tl-item::before{content:'';position:absolute;left:-28px;top:6px;width:8px;height:8px;border:1px solid #fff;border-radius:50%;background:#000}
+.tl-year{font-size:11px;letter-spacing:.2em;color:var(--muted);margin-bottom:4px}
+.tl-title{font-size:1rem;font-weight:600;margin-bottom:4px}
+.tl-sub{font-size:.85rem;color:var(--muted);line-height:1.5}
+
+/* SKILLS */
+#skills{background:transparent}
+.skills-inner{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:16px;margin-top:60px}
+.skill-orb{position:relative;padding:28px 16px;border:1px solid var(--border);border-radius:8px;text-align:center;background:var(--glass);transition:all .3s;cursor:default;overflow:hidden}
+.skill-orb::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(255,255,255,.08),transparent 70%);opacity:0;transition:opacity .3s}
+.skill-orb:hover{border-color:rgba(255,255,255,.3);transform:translateY(-4px)}
+.skill-orb:hover::before{opacity:1}
+.skill-icon{font-size:2rem;margin-bottom:8px;filter:grayscale(1);transition:filter .3s;display:flex;justify-content:center;align-items:center;height:36px}
+.skill-icon img{width:32px;height:32px;object-fit:contain}
+.skill-orb:hover .skill-icon{filter:grayscale(0)}
+.skill-name{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);transition:color .3s}
+.skill-orb:hover .skill-name{color:#fff}
+.skill-bar-wrap{margin-top:8px;height:2px;background:var(--dim);border-radius:1px;overflow:hidden}
+.skill-bar{height:100%;background:linear-gradient(90deg,#fff,#888);border-radius:1px;width:0;transition:width 1.5s cubic-bezier(.25,.8,.25,1)}
+
+/* PROJECTS */
+#projects{background:transparent}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px;margin-top:60px}
+.proj-card{position:relative;padding:36px 32px;border:1px solid var(--border);border-radius:8px;background:var(--glass);transition:all .4s;overflow:hidden;cursor:default;transform-style:preserve-3d}
+.proj-card:hover{border-color:rgba(255,255,255,.25);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.proj-num{font-size:11px;letter-spacing:.3em;color:var(--muted);margin-bottom:20px;font-family:'Playfair Display',serif;font-style:italic}
+.proj-title{font-size:1.4rem;font-weight:700;margin-bottom:12px;line-height:1.2}
+.proj-desc{font-size:.875rem;color:var(--muted);line-height:1.7;margin-bottom:24px}
+.proj-stack{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border:1px solid var(--border);border-radius:2px;color:var(--muted)}
+.proj-glow{position:absolute;top:-40px;right:-40px;width:120px;height:120px;background:radial-gradient(circle,rgba(255,255,255,.04),transparent);border-radius:50%;pointer-events:none}
+
+/* RESUME */
+#resume{background:transparent;text-align:center}
+.resume-box{display:inline-flex;flex-direction:column;align-items:center;gap:32px;padding:80px 60px;border:1px solid var(--border);border-radius:8px;background:var(--glass);margin-top:60px}
+.resume-icon{font-size:4rem;opacity:.4}
+.resume-title{font-size:2rem;font-weight:700}
+.resume-sub{color:var(--muted);font-size:.9rem;max-width:300px;line-height:1.6;text-align:center}
+
+/* CONTACT */
+#contact{background:transparent}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:60px}
+.contact-info h3{font-size:1.8rem;font-weight:700;margin-bottom:16px}
+.contact-info p{color:var(--muted);line-height:1.7;margin-bottom:32px}
+.contact-links{display:flex;flex-direction:column;gap:16px}
+.contact-link{display:flex;align-items:center;gap:16px;padding:16px 20px;border:1px solid var(--border);border-radius:4px;background:var(--glass);text-decoration:none;color:var(--fg);transition:all .3s}
+.contact-link:hover{border-color:rgba(255,255,255,.3);transform:translateX(6px)}
+.contact-link span{font-size:1.2rem}
+.contact-link-text span{font-size:.875rem;display:block}
+.contact-link-text small{color:var(--muted);font-size:.75rem;display:block;margin-top:2px}
+.contact-form{display:flex;flex-direction:column;gap:16px}
+.form-group input,.form-group textarea{width:100%;background:var(--glass);border:1px solid var(--border);border-radius:4px;padding:14px 18px;color:#fff;font-family:'Space Grotesk',sans-serif;font-size:.875rem;resize:none;transition:border-color .3s;outline:none}
+.form-group input:focus,.form-group textarea:focus{border-color:rgba(255,255,255,.4)}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--muted)}
+.form-group textarea{height:120px}
+.form-submit{align-self:flex-start}
+
+/* FOOTER */
+footer{padding:40px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+footer p{font-size:12px;color:var(--muted);letter-spacing:.05em}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+@keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s;will-change:transform,opacity}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:768px){
+nav{padding:16px 20px}.nav-links{display:none}
+section{padding:100px 20px 60px}
+.about-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+.hero-name{font-size:clamp(2.5rem,15vw,6rem)}
+.projects-grid{grid-template-columns:1fr}
+.resume-box{padding:40px 24px}
+footer{flex-direction:column;gap:16px;text-align:center}
+}
+
+/* BACKGROUND VIDEO */
+#bg-video-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+  background: #000;
+}
+#bg-video-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1;
+}
+#bg-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+  z-index: 0;
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<div class="progress-bar" id="progress"></div>
+
+<!-- BACKGROUND VIDEO -->
+<div id="bg-video-container">
+  <video id="bg-video" src="VIDEO_optimized.mp4" playsinline muted preload="auto"></video>
+</div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div id="loader-text">HR</div>
+  <div id="loader-bar"><div id="loader-fill"></div></div>
+  <div id="loader-sub">Initializing portfolio</div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#hero">
+    <img src="logo.png" alt="Logo">
+    <span>Harsh Rajput</span>
+  </a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Work</a>
+    <a href="#resume">Resume</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Available for opportunities</div>
+    <h1 class="hero-name">HARSH<br>RAJPUT</h1>
+    <p class="hero-sub">BCA Student &nbsp;·&nbsp; Web Developer &nbsp;·&nbsp; ML Enthusiast</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Work</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <div class="section-label">About</div>
+        <h2 class="section-title">Building the<br><em style="font-family:'Playfair Display',serif;font-style:italic">future,</em><br>one commit<br>at a time.</h2>
+        <p>I'm <strong>Harsh Rajput</strong>, a BCA student at Jaypee Institute of Information and Technology, Noida. Passionate about crafting user-friendly experiences and solving real-world problems through code.</p>
+        <p>Currently exploring the intersection of <strong>web development</strong>, <strong>machine learning</strong>, and <strong>data engineering</strong>. Always learning, always building.</p>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-num">6+</div><div class="stat-label">Projects built</div></div>
+          <div class="stat-card"><div class="stat-num">93%</div><div class="stat-label">Python cert score</div></div>
+          <div class="stat-card"><div class="stat-num">2027</div><div class="stat-label">Graduating</div></div>
+          <div class="stat-card"><div class="stat-num">∞</div><div class="stat-label">Lines of curiosity</div></div>
+        </div>
+      </div>
+      <div class="timeline reveal">
+        <div class="section-label" style="margin-bottom:32px">Timeline</div>
+        <div class="tl-item">
+          <div class="tl-year">2024 – Present</div>
+          <div class="tl-title">BCA — Jaypee Institute of IT</div>
+          <div class="tl-sub">Coursework in Data Structures, Web Development, Databases & Algorithms</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">July 2025</div>
+          <div class="tl-title">Python with AI — Internshala</div>
+          <div class="tl-sub">6-week intensive · OOP · DB integration · GUI dev · 93% — Top Performer</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2024</div>
+          <div class="tl-title">Healthcare ML Project</div>
+          <div class="tl-sub">Multi-disease prediction using Logistic Regression, KNN & Decision Trees</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2024</div>
+          <div class="tl-title">Password Security Toolkit</div>
+          <div class="tl-sub">Full-stack security tool with encryption, entropy analysis & responsive UI</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2027</div>
+          <div class="tl-title">Expected Graduation</div>
+          <div class="tl-sub">Ready to build, ship, and scale real-world products</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Skills</div>
+      <h2 class="section-title">Tools of<br>the trade.</h2>
+    </div>
+    <div class="skills-inner reveal" id="skills-grid"></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Work</div>
+      <h2 class="section-title">Selected<br>projects.</h2>
+    </div>
+    <div class="projects-grid" id="projects-grid"></div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+  <div class="container reveal">
+    <div class="section-label">Resume</div>
+    <h2 class="section-title">Download<br>my CV.</h2>
+    <div class="resume-box">
+      <div class="resume-icon">📄</div>
+      <div class="resume-title">Harsh Rajput</div>
+      <p class="resume-sub">BCA Student · Web Developer · ML Enthusiast · Noida, India</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">Let's build<br>something great.</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>Get in touch</h3>
+        <p>Open to internships, freelance projects, and collaborations. Drop a message and I'll respond within 24 hours.</p>
+        <div class="contact-links">
+          <a class="contact-link" href="#">
+            <span>📍</span>
+            <div class="contact-link-text"><span>Location</span><small>Noida, India</small></div>
+          </a>
+        </div>
+      </div>
+      <form class="contact-form reveal" id="contact-form" onsubmit="event.preventDefault(); handleForm(document.querySelector('.form-submit'));">
+        <div class="form-group"><input type="text" id="contact-name" name="name" placeholder="Your Name" required></div>
+        <div class="form-group"><input type="email" id="contact-email" name="email" placeholder="Your Email" required></div>
+        <div class="form-group"><input type="text" id="contact-subject" name="subject" placeholder="Subject" required></div>
+        <div class="form-group"><textarea id="contact-message" name="message" placeholder="Your message..." required></textarea></div>
+        <button type="submit" class="btn btn-primary form-submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Harsh Rajput. Crafted with precision.</p>
+  <p>Noida, India &nbsp;·&nbsp; BCA @ JIIT</p>
+</footer>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────
+const skills = [
+  {name:'Python',   icon:'py.png', pct:75},
+  {name:'C++',      icon:'cpp.png', pct:65},
+  {name:'Java',     icon:'java.png', pct:60},
+  {name:'HTML5',    icon:'Html.png', pct:90},
+  {name:'CSS3',     icon:'css.png', pct:85},
+  {name:'SQL',      icon:'sql.png', pct:72},
+  {name:'React',    icon:'react.png', pct:55},
+  {name:'ML',       icon:'ml.png', pct:60},
+  {name:'Excel',    icon:'excel.png', pct:75},
+  {name:'Git',      icon:'Git.png', pct:65},
+  {name:'Big data',  icon:'bigdata.png', pct:88},
+  {name:'VS Code',  icon:'vscode.png', pct:88},
+];
+
+const projects = [
+  {num:'01',title:'Password Security Toolkit',
+   desc:'Full-stack security tool with Caesar Cipher, XOR & Base64 encryption, password entropy analysis, crack-time estimation, and digital signature verification.',
+   stack:['Python','JavaScript','HTML','CSS']},
+  {num:'02',title:'Healthcare ML Analysis',
+   desc:'Multi-disease prediction engine using heart, kidney & cancer datasets. Implemented Logistic Regression, KNN and Decision Trees with heatmap visualizations.',
+   stack:['Python','Scikit-learn','Big Data','ML']},
+  {num:'03',title:'Personal Portfolio',
+   desc:'Responsive personal website showcasing skills and projects with smooth scrolling, dynamic contact form, and section animations.',
+   stack:['HTML5','CSS3','JavaScript']},
+  {num:'04',title:'Bank Management System',
+   desc:'Console-based C++ banking application featuring account creation, deposit/withdrawal, balance inquiry, transaction history and financial literacy resources.',
+   stack:['C++','DSA','OOP']},
+  {num:'05',title:'Movie Recommendation System',
+   desc:'Content-based movie recommender using Python and MySQL with user ratings, genre-based filtering and full SQL database integration.',
+   stack:['Python','MySQL','SQL']},
+  {num:'06',title:'E-Commerce Website',
+   desc:'Feature-rich front-end e-commerce platform with product catalog, attractive section designs and interactive product listings.',
+   stack:['HTML','CSS','JavaScript']},
+];
+
+// ── POPULATE DOM ──────────────────────────────────────────────────────────
+const sg = document.getElementById('skills-grid');
+skills.forEach(s => {
+  const d = document.createElement('div');
+  d.className = 'skill-orb';
+  d.dataset.pct = s.pct;
+  const isImg = s.icon.endsWith('.png') || s.icon.endsWith('.svg');
+  const iconHtml = isImg ? `<img src="${s.icon}" alt="${s.name}">` : s.icon;
+  d.innerHTML = `<div class="skill-icon">${iconHtml}</div>
+    <div class="skill-name">${s.name}</div>
+    <div class="skill-bar-wrap"><div class="skill-bar"></div></div>`;
+  sg.appendChild(d);
+});
+
+const pg = document.getElementById('projects-grid');
+projects.forEach(p => {
+  const d = document.createElement('div');
+  d.className = 'proj-card';
+  d.innerHTML = `<div class="proj-glow"></div>
+    <div class="proj-num">${p.num}</div>
+    <div class="proj-title">${p.title}</div>
+    <div class="proj-desc">${p.desc}</div>
+    <div class="proj-stack">${p.stack.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`;
+  pg.appendChild(d);
+});
+
+// ── CUSTOM CURSOR ─────────────────────────────────────────────────────────
+const cur  = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cur.style.left = mx+'px'; cur.style.top = my+'px';
+});
+(function animCursor(){
+  rx += (mx-rx)*.12; ry += (my-ry)*.12;
+  ring.style.left = rx+'px'; ring.style.top = ry+'px';
+  requestAnimationFrame(animCursor);
+})();
+document.querySelectorAll('a,button,.btn,.proj-card,.skill-orb').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cur.style.width='48px'; cur.style.height='48px';
+    ring.style.width='70px'; ring.style.height='70px';
+    ring.style.borderColor='rgba(255,255,255,.5)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cur.style.width='36px'; cur.style.height='36px';
+    ring.style.width='50px'; ring.style.height='50px';
+    ring.style.borderColor='rgba(255,255,255,.3)';
+  });
+});
+
+// ── LOADER ────────────────────────────────────────────────────────────────
+const fill = document.getElementById('loader-fill');
+let loadPct = 0;
+const loadTimer = setInterval(() => {
+  loadPct += Math.random() * 15;
+  if (loadPct >= 100) {
+    loadPct = 100;
+    clearInterval(loadTimer);
+    setTimeout(() => {
+      const loader = document.getElementById('loader');
+      loader.style.transition = 'opacity .8s';
+      loader.style.opacity = '0';
+      setTimeout(() => loader.style.display='none', 800);
+    }, 300);
+  }
+  fill.style.width = loadPct + '%';
+}, 120);
+
+
+// ── REVEAL ON SCROLL ──────────────────────────────────────────────────────
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold: .1});
+document.querySelectorAll('.reveal').forEach(r => revealObs.observe(r));
+
+// ── SKILL BARS ────────────────────────────────────────────────────────────
+const skillObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.skill-orb').forEach((orb, i) => {
+        setTimeout(() => {
+          orb.querySelector('.skill-bar').style.width = orb.dataset.pct + '%';
+        }, i * 70);
+      });
+      skillObs.unobserve(e.target);
+    }
+  });
+}, {threshold: .2});
+skillObs.observe(document.getElementById('skills-grid'));
+
+
+// ── 3D TILT ON PROJECT CARDS ──────────────────────────────────────────────
+document.querySelectorAll('.proj-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top)  / r.height;
+    card.style.transform = `translateY(-6px) rotateX(${(y-.5)*-8}deg) rotateY(${(x-.5)*8}deg)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'translateY(0) rotateX(0) rotateY(0)';
+  });
+});
+
+
+// ── CONTACT FORM ──────────────────────────────────────────────────────────
+function handleForm(btn) {
+  const name    = document.getElementById('contact-name').value;
+  const email   = document.getElementById('contact-email').value;
+  const subject = document.getElementById('contact-subject').value;
+  const message = document.getElementById('contact-message').value;
+
+  // Instant UI feedback — don't wait for the network
+  const originalText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+
+  emailjs.send('service_rj0eez8', 'template_d0d7wpm', { name, email, subject, message })
+    .then(() => {
+      btn.textContent = 'Message Sent ✓';
+      btn.style.background = 'transparent';
+      btn.style.color = '#888';
+      document.getElementById('contact-form').reset();
+      setTimeout(() => {
+        btn.textContent = originalText;
+        btn.style.background = '';
+        btn.style.color = '';
+        btn.disabled = false;
+      }, 2500);
+    })
+    .catch(err => {
+      // Show the EXACT error so we can diagnose it
+      const errMsg = err && (err.text || err.message || JSON.stringify(err));
+      alert('EmailJS Error:\n' + errMsg);
+      console.error('EmailJS error:', err);
+      btn.textContent = 'Error! Try Again';
+      btn.disabled = false;
+      setTimeout(() => { btn.textContent = originalText; }, 2000);
+    });
+}
+
+// ── CONSOLIDATED OPTIMIZED SCROLL PIPELINE ────────────────────────────────
+const progressEl = document.getElementById('progress');
+const heroContent = document.querySelector('.hero-content');
+const bgVideo = document.getElementById('bg-video');
+
+// State variables
+let lastScrollY = window.pageYOffset || document.documentElement.scrollTop;
+let scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+let videoTargetTime = 0;
+let videoCurrentTime = 0;
+const videoEase = 0.08;
+
+let isSeeking = false;
+let lastSeekTime = 0;
+const seekThrottle = 100; // ms (max 10 seeks/sec)
+let animFrameId = null;
+
+// Ensure video is paused
+if (bgVideo) {
+  bgVideo.pause();
+  bgVideo.addEventListener('seeking', () => { isSeeking = true; });
+  bgVideo.addEventListener('seeked', () => {
+    isSeeking = false;
+    triggerUpdate();
+  });
+}
+
+// Calculate target playback time based on current scroll position
+function updateTargets() {
+  lastScrollY = window.pageYOffset || document.documentElement.scrollTop;
+  scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+  
+  if (bgVideo && bgVideo.duration && scrollHeight > 0) {
+    const scrollFraction = Math.max(0, Math.min(1, lastScrollY / scrollHeight));
+    videoTargetTime = scrollFraction * bgVideo.duration;
+  }
+}
+
+// Perform animations and updates inside requestAnimationFrame
+function tick() {
+  if (!bgVideo) {
+    animFrameId = null;
+    return;
+  }
+
+  // 1. Update Scroll Progress Bar (instant)
+  if (progressEl) {
+    const progressWidth = scrollHeight > 0 ? (lastScrollY / scrollHeight * 100) + '%' : '0%';
+    progressEl.style.width = progressWidth;
+  }
+
+  // 2. Update Hero Parallax (instant)
+  if (heroContent && lastScrollY < window.innerHeight) {
+    heroContent.style.transform = `translateY(${lastScrollY * 0.3}px)`;
+  }
+
+  // 3. Update Video Scrub Time (eased & throttled)
+  let videoNeedsScrub = false;
+  if (bgVideo.duration) {
+    const timeDiff = videoTargetTime - videoCurrentTime;
+    
+    // Easing update
+    if (Math.abs(timeDiff) < 0.005) {
+      videoCurrentTime = videoTargetTime;
+    } else {
+      videoCurrentTime += timeDiff * videoEase;
+    }
+    
+    // Clamp to ensure within bounds
+    if (videoCurrentTime < 0) videoCurrentTime = 0;
+    if (videoCurrentTime > bgVideo.duration) videoCurrentTime = bgVideo.duration;
+    
+    // Check if we need to apply the seek
+    const now = performance.now();
+    if (!isSeeking && Math.abs(videoCurrentTime - bgVideo.currentTime) > 0.04) {
+      if (now - lastSeekTime > seekThrottle) {
+        isSeeking = true;
+        lastSeekTime = now;
+        bgVideo.currentTime = videoCurrentTime;
+      }
+    }
+    
+    // Check if video scrubbing is still active (not caught up yet)
+    videoNeedsScrub = Math.abs(videoTargetTime - videoCurrentTime) > 0.005 || 
+                      Math.abs(videoCurrentTime - bgVideo.currentTime) > 0.04 ||
+                      isSeeking;
+  }
+
+  // Keep the loop running only if the video has not fully caught up
+  if (videoNeedsScrub) {
+    animFrameId = requestAnimationFrame(tick);
+  } else {
+    animFrameId = null;
+  }
+}
+
+// Trigger loop on user actions
+function triggerUpdate() {
+  updateTargets();
+  if (!animFrameId) {
+    animFrameId = requestAnimationFrame(tick);
+  }
+}
+
+// Event Listeners
+window.addEventListener('scroll', triggerUpdate, { passive: true });
+window.addEventListener('resize', triggerUpdate, { passive: true });
+
+// Initialize when video metadata is loaded
+if (bgVideo) {
+  const initVideo = () => {
+    bgVideo.pause();
+    updateTargets();
+    videoCurrentTime = videoTargetTime;
+    bgVideo.currentTime = videoTargetTime;
+    bgVideo.style.opacity = '1';
+    triggerUpdate();
+  };
+
+  bgVideo.addEventListener('loadedmetadata', initVideo);
+  if (bgVideo.readyState >= 1) {
+    initVideo();
+  } else {
+    bgVideo.style.opacity = '0';
+  }
+}
+</script>
+</body>
+</html>
